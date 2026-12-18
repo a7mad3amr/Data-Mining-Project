@@ -1,35 +1,27 @@
 <div align="center">
 
-<!-- Header Banner -->
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=210§ion=header&text=Predicting%20Alcohol%20Involvement&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=MSA%20University%20%E2%80%A2%20CSE383%20Data%20Mining%20%E2%80%A2%20Fall%202026&descAlignY=60&descSize=18" />
 
-<<<<<<< HEAD
 <br/>
 
-<!-- Badges Row 1 -->
-![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?style=flat-square&logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+[![Python](https://img.shields.io/badge/PYTHON-3.13.5-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/SCIKIT--LEARN-1.6.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Pandas](https://img.shields.io/badge/PANDAS-2.2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Jupyter](https://img.shields.io/badge/JUPYTER-NOTEBOOK-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
 
-<!-- Badges Row 2 -->
 ![Models](https://img.shields.io/badge/MODELS-BASELINE%20%7C%20LOGISTIC%20REG%20%7C%20DECISION%20TREE-6F42C1?style=for-the-badge)
 ![Validation](https://img.shields.io/badge/VALIDATION-5--FOLD%20STRATIFIED%20CV-2EA44F?style=for-the-badge)
 
 </div>
 
-> *"Fair, leakage-free evaluation on imbalanced fatal-crash data — comparing Logistic Regression, Decision Tree, and a majority-class baseline."*
-
-**Team Members:** Ahmad Amr Ahmad Ismail Jabr (`@a7mad3amr`) • Mustafa Mahmoud Elsheny — ID: `243061` (`@mustafaelsheny-bit`)
-=======
 > **Faculty of Engineering, Modern Sciences and Arts University (MSA)**  
-> Track S: supervised classification of alcohol involvement in fatal-crash records, using Logistic Regression and Decision Tree with a majority-class reference.
+> Track S: *"Fair, leakage-free evaluation on imbalanced fatal-crash data — comparing Logistic Regression, Decision Tree, and a majority-class baseline."*
 
 ### Team Members
-
 - **Ahmad Amr Ahmad Ismail Jabr** — Student ID: `241658` (`@a7mad3amr`)
 - **Mustafa Mahmoud Elsheny** — Student ID: `243061` (`@mustafaelsheny-bit`)
->>>>>>> 5b2fc5d18441b15b704ad6ef490097c376ce4ed4
+
+---
 
 ## Project overview
 
