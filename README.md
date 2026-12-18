@@ -4,10 +4,10 @@
 
 <br/>
 
-[![Python](https://img.shields.io/badge/PYTHON-3.13.5-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/SCIKIT--LEARN-1.6.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![Pandas](https://img.shields.io/badge/PANDAS-2.2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Jupyter](https://img.shields.io/badge/JUPYTER-NOTEBOOK-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+![Python](https://img.shields.io/badge/PYTHON-3.13.5-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/SCIKIT--LEARN-1.6.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/PANDAS-2.2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/JUPYTER-NOTEBOOK-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
 ![Models](https://img.shields.io/badge/MODELS-BASELINE%20%7C%20LOGISTIC%20REG%20%7C%20DECISION%20TREE-6F42C1?style=for-the-badge)
 ![Validation](https://img.shields.io/badge/VALIDATION-5--FOLD%20STRATIFIED%20CV-2EA44F?style=for-the-badge)
@@ -18,9 +18,10 @@
 > Track S: *"Fair, leakage-free evaluation on imbalanced fatal-crash data — comparing Logistic Regression, Decision Tree, and a majority-class baseline."*
 
 ### Team Members
-- **Ahmad Amr Ahmad Ismail Jabr** — Student ID: `241658` (`@a7mad3amr`)
+- **Ahmad Amr Ahmad Ismail Jabr** — Student ID: `241659` (`@a7mad3amr`)
 - **Mustafa Mahmoud Elsheny** — Student ID: `243061` (`@mustafaelsheny-bit`)
 
+---
 ---
 
 ## Project overview
