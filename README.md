@@ -7,114 +7,79 @@
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
 > **Faculty of Engineering, Modern Sciences and Arts University (MSA)**  
-> Binary supervised classification comparing a **Majority-class baseline**, **Logistic Regression**, and **Decision Tree** under a fair, leakage-free evaluation protocol.
+> Track S: supervised classification of alcohol involvement in fatal-crash records, using Logistic Regression and Decision Tree with a majority-class reference.
 
 ### Team Members
-- **Ahmad Amr Ahmad Ismail Jabr** (`@a7mad3amr`)
+
+- **Ahmad Amr Ahmad Ismail Jabr** — Student ID: `241658` (`@a7mad3amr`)
 - **Mustafa Mahmoud Elsheny** — Student ID: `243061` (`@mustafaelsheny-bit`)
 
----
+## Project overview
 
-## 1. Project Overview & Target Definition
+The target is `ALCOHOL_INVOLVED = 1` when `DRUNK_DR >= 1`, otherwise `0`. `DRUNK_DR` is removed from model features after target creation. All 35,935 crash records in the supplied 2020 FARS accident file are included; `ST_CASE` is unique per row and is excluded as a predictor. The raw file has 81 fields; the modeling file has 27 predictors plus the target.
 
-The objective is to classify whether a fatal-crash record indicates alcohol involvement using NHTSA/FARS crash-level data.
+The target is imbalanced: class 0 has 26,349 records (73.32%) and class 1 has 9,586 (26.68%). The dataset file's exact original download URL, acquisition date, and license were not retained. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md).
 
-- **Binary Target:** `ALCOHOL_INVOLVED = 1` if `DRUNK_DR >= 1`, else `0`.
-- **Leakage Prevention:** `DRUNK_DR` is removed immediately after target derivation. Administrative IDs, coordinates, and redundant name fields are also dropped.
-- **Class Distribution (Imbalanced):**
-  - Class `0` (*No alcohol involvement*): **26,349 records (73.32%)**
-  - Class `1` (*Alcohol involved*): **9,586 records (26.68%)**
+## Preprocessing and evaluation
 
-| File | Dimensions | Description |
-| :--- | :---: | :--- |
-| `accident.csv` | `35,935 × 81` | Raw FARS accident dataset |
-| `accident_cleaned.csv` | `35,935 × 28` | Cleaned modeling file (`27` predictors + `1` target) |
+- Stratified 80/20 train/test split with `random_state=42`; the 7,187-row test set is held until final evaluation.
+- Five-fold `StratifiedKFold` with `shuffle=True` and `random_state=42` on training data only.
+- Nineteen code-valued fields, including clock/calendar values, are treated as categories. Eight count-valued fields are numeric.
+- The cleaning step uses paired 2020 FARS name labels to recode unknown/not-reported feature values, without blanket removal of 98/99 codes. It recorded 7,104 feature entries across 5,762 crash rows; details are in `unknown_code_audit.csv`.
+- One-hot encoding, numeric median imputation, and scaling are fit inside each fold using a `ColumnTransformer` in a `Pipeline`.
+- Classification thresholds are selected by maximizing MCC over training-only out-of-fold probabilities: 0.535 for Logistic Regression and 0.585 for Decision Tree. The test set is not used to select thresholds.
 
----
+### Methods
 
-## 2. Evaluation Protocol & Preprocessing
+1. Majority-class baseline: `DummyClassifier(strategy="most_frequent")`.
+2. Logistic Regression: `class_weight="balanced"`, `max_iter=2000`, `random_state=42`.
+3. Decision Tree: `class_weight="balanced"`, `max_depth=5`, `random_state=42`.
 
-All models are evaluated using the exact same preprocessing pipeline and data splits so that comparisons remain strictly fair:
+Balanced class weights increase the training penalty for minority-class mistakes. They do not rebalance the test set.
 
-- **Holdout Split:** Stratified 80/20 split (`random_state=42`). The test set (**7,187 rows**) is locked until final evaluation.
-- **Cross-Validation:** 5-fold `StratifiedKFold` (`shuffle=True`, `random_state=42`) on the training set (**28,748 rows**).
-- **Fold-Safe Preprocessing (`ColumnTransformer` inside `Pipeline`):**
-  - **16 Categorical Columns:** `SimpleImputer(strategy="most_frequent")` + `OneHotEncoder(handle_unknown="ignore")` (`MONTH`, `DAY_WEEK`, `STATE`, `RUR_URB`, `FUNC_SYS`, `ROUTE`, `RELJCT1`, `RELJCT2`, `TYP_INT`, `WRK_ZONE`, `REL_ROAD`, `LGT_COND`, `WEATHER`, `HARM_EV`, `MAN_COLL`, `SCH_BUS`).
-  - **11 Numeric Columns:** `SimpleImputer(strategy="median")` + `StandardScaler()`.
-- **Models Compared:**
-  1. **Majority-class baseline:** `DummyClassifier(strategy="most_frequent")`
-  2. **Logistic Regression:** `LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42)`
-  3. **Decision Tree:** `DecisionTreeClassifier(class_weight="balanced", max_depth=5, random_state=42)`
+## Results
 
----
+Five-fold CV metrics below use the default 0.5 threshold and are reported as mean ± standard deviation.
 
-## 3. Overall Results Comparison
-
-### Five-Fold Cross-Validation (Training Split — 28,748 rows)
-*Reported as `mean ± std` across the 5 stratified folds.*
-
-| Model | Accuracy | Precision | Recall | F1-Score | MCC |
+| Model | Accuracy | Precision | Recall | F1 | MCC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Decision Tree** | `0.711 ± 0.012` | **`0.473 ± 0.013`** | `0.709 ± 0.014` | **`0.567 ± 0.009`** | **`0.380 ± 0.015`** |
-| **Logistic Regression** | `0.699 ± 0.004` | `0.459 ± 0.004` | **`0.722 ± 0.012`** | `0.561 ± 0.006` | `0.370 ± 0.010` |
-| **Majority Baseline** | **`0.733 ± 0.000`** | `0.000 ± 0.000` | `0.000 ± 0.000` | `0.000 ± 0.000` | `0.000 ± 0.000` |
+| Logistic Regression | 0.718 ± 0.006 | 0.481 ± 0.008 | 0.727 ± 0.012 | 0.579 ± 0.009 | 0.399 ± 0.014 |
+| Decision Tree | 0.703 ± 0.008 | 0.463 ± 0.009 | 0.698 ± 0.012 | 0.556 ± 0.007 | 0.363 ± 0.011 |
+| Majority baseline | 0.733 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
 
-### Final Held-Out Test Set (7,187 rows)
+Held-out test metrics use the training-selected thresholds above. Precision, recall, F1, and MCC refer to positive class 1.
 
-| Model | Accuracy | Precision | Recall | F1-Score | MCC |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Decision Tree** | `0.719` | **`0.481`** | `0.676` | **`0.562`** | **`0.375`** |
-| **Logistic Regression** | `0.693` | `0.452` | **`0.714`** | `0.554` | `0.357` |
-| **Majority Baseline** | **`0.733`** | `0.000` | `0.000` | `0.000` | `0.000` |
+| Model | Threshold | Accuracy | Precision | Recall | F1 | MCC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression | 0.535 | 0.729 | 0.494 | 0.686 | 0.574 | 0.394 |
+| Decision Tree | 0.585 | 0.720 | 0.481 | 0.659 | 0.556 | 0.368 |
+| Majority baseline | 0.500 | 0.733 | 0.000 | 0.000 | 0.000 | 0.000 |
 
----
+Test confusion matrices (rows = true class, columns = predicted class):
 
-## 4. Detailed Model Breakdown (Test Set)
+| Model | TN | FP | FN | TP |
+| :--- | ---: | ---: | ---: | ---: |
+| Logistic Regression | 3,924 | 1,346 | 602 | 1,315 |
+| Decision Tree | 3,908 | 1,362 | 653 | 1,264 |
+| Majority baseline | 5,270 | 0 | 1,917 | 0 |
 
-<details open>
-<summary><b>Decision Tree (Best Overall Balance)</b></summary>
+Logistic Regression has the best positive-class F1 and MCC on this test split. The baseline's 0.733 accuracy comes from predicting every case as negative and missing all positive cases, so accuracy alone is misleading here. These results apply only to this dataset and split; they do not prove causation or pre-crash prediction.
 
-- **Test Summary:** Achieved the highest **F1-score (`0.562`)**, **MCC (`0.375`)**, and **Precision (`0.481`)** among all tested models, with `max_depth=5` keeping the tree bounded and interpretable.
-- **Confusion Matrix** (`rows = true`, `columns = predicted`):
-  | | Predicted: 0 (No Alcohol) | Predicted: 1 (Alcohol) |
-  | :--- | :---: | :---: |
-  | **Actual: 0** (`5,270`) | `3,871` (TN) | `1,399` (FP) |
-  | **Actual: 1** (`1,917`) | `622` (FN) | `1,295` (TP) |
-- **Per-Class Report:** Class `0` F1 = `0.79` (Precision `0.86`, Recall `0.73`) | Class `1` F1 = `0.56` (Precision `0.48`, Recall `0.68`).
-</details>
+## Run the project
 
-<details open>
-<summary><b>Logistic Regression (Highest Recall)</b></summary>
+1. Use Python 3.13.5.
+2. Install the pinned dependencies: `python -m pip install -r requirements.txt`.
+3. Open `project_pipeline.ipynb` in VS Code and run every cell from top to bottom. The repository contains the project CSV files; any replacement `accident.csv` must be the 2020 file with paired FARS name-label fields.
 
-- **Test Summary:** Achieved the highest **Recall (`0.714`)**, detecting **73 more** alcohol-involved crashes than the Decision Tree (`1,368` vs. `1,295`), at the cost of **259 more** false alarms (`1,658` vs. `1,399`).
-- **Confusion Matrix** (`rows = true`, `columns = predicted`):
-  | | Predicted: 0 (No Alcohol) | Predicted: 1 (Alcohol) |
-  | :--- | :---: | :---: |
-  | **Actual: 0** (`5,270`) | `3,612` (TN) | `1,658` (FP) |
-  | **Actual: 1** (`1,917`) | `549` (FN) | `1,368` (TP) |
-- **Per-Class Report:** Class `0` F1 = `0.77` (Precision `0.87`, Recall `0.69`) | Class `1` F1 = `0.55` (Precision `0.45`, Recall `0.71`).
-</details>
+## Evidence and artifacts
 
-<details>
-<summary><b>Majority-Class Baseline (Reference Only)</b></summary>
+- `project_pipeline.ipynb`: cleaning, codebook-based recoding, cross-validation, training-only threshold selection, test metrics.
+- `Technical_Report.docx`: full report in the MSA cover style.
+- `EVIDENCE_MATRIX.md`: requirement-to-evidence mapping and milestone status.
+- `CONTRIBUTION_LOG.md`: team contributions and team-confirmed demo, with unprovided individual details identified.
+- `DATA_PROVENANCE.md`: dataset identity, official source references, and acquisition metadata limits.
+- `environment.txt` and `requirements.txt`: recorded, pinned environment.
+- `cv_results.csv`, `threshold_selection.csv`, `test_results.csv`, `unknown_code_audit.csv`: reproducible outputs from the notebook.
+- `accident.csv`, `accident_cleaned.csv`: project data files.
 
-- **Test Summary:** Always predicts class `0`, yielding `0.733` accuracy while missing **all 1,917** positive cases (`Recall = 0.000`, `F1 = 0.000`, `MCC = 0.000`). Demonstrates why accuracy alone is misleading on imbalanced data.
-- **Confusion Matrix:** `TN = 5,270`, `FP = 0`, `FN = 1,917`, `TP = 0`.
-</details>
-
-### Key Takeaway
-- Choose **Decision Tree** when balanced precision/recall performance and lower false-alarm rates matter most (**highest F1 & MCC**).
-- Choose **Logistic Regression** when minimizing missed alcohol-involved cases is the priority (**highest Recall**).
-
----
-
-## 5. Repository Structure
-
-```text
-├── accident.csv                 # Raw NHTSA/FARS dataset (35,935 × 81)
-├── accident_cleaned.csv         # Cleaned dataset generated by the notebook (35,935 × 28)
-├── project_pipeline.ipynb       # Data cleaning, 5-fold CV, and test evaluation pipeline
-├── Technical_Report.docx        # Full CSE383 Track S technical report
-├── requirements.txt             # Python package requirements
-├── .gitignore                   # Excludes local environments and cache files
-└── README.md                    # Project overview and results
+See the [NHTSA FARS overview](https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars), [Crash API documentation](https://crashviewer.nhtsa.dot.gov/crashviewer/CrashAPI/), and [2020 FARS/CRSS Coding and Validation Manual](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813251).
