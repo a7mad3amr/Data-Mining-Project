@@ -3,8 +3,8 @@
 ![Course](https://img.shields.io/badge/Course-CSE383%20Data%20Mining-0A66C2?style=flat-square)
 ![Semester](https://img.shields.io/badge/Term-Fall%202026%20%7C%20Section%20S91-2EA44F?style=flat-square)
 ![Track](https://img.shields.io/badge/Track-S%20(Supervised%20Classification)-6F42C1?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?style=flat-square&logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
 > **Faculty of Engineering, Modern Sciences and Arts University (MSA)**  
 > Binary supervised classification comparing a **Majority-class baseline**, **Logistic Regression**, and **Decision Tree** under a fair, leakage-free evaluation protocol.
