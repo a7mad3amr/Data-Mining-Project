@@ -1,4 +1,4 @@
-<div align="center">
+readmee<div align="center">
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=210&section=header&text=Predicting%20Alcohol%20Involvement&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=MSA%20University%20%E2%80%A2%20CSE383%20Data%20Mining%20%E2%80%A2%20Fall%202026&descAlignY=60&descSize=18" />
 
@@ -45,12 +45,10 @@
 
 | | Member | Student ID | GitHub |
 |:-:|:--|:-:|:--|
-| 🧑‍💻 | **Ahmad Amr Ahmad Ismail Jabr** | `241658` | `@a7mad3amr` |
+| 🧑‍💻 | **Ahmad Amr Ahmad Ismail Jabr** | `241659` | `@a7mad3amr` |
 | 🧑‍💻 | **Mustafa Mahmoud Elsheny** | `243061` | `@mustafaelsheny-bit` |
 
-> Team ID: *not supplied*
-
-<!-- TODO before submission: Ahmad's ID appears as 241659 in the old README and 241658 in the contribution log. Confirm the correct one. -->
+> Team ID: `N/A (2-member team)`
 
 ---
 
@@ -83,6 +81,10 @@ Class 1 (drunk driver)     ██████████░░░░░░░�
 ### Dataset identity
 
 - **File:** `accident.csv`, supplied with the project.
+- **Source URL:** <https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars> (NHTSA Fatality Analysis Reporting System).
+- **License:** Public Domain (U.S. Government Work – NHTSA/FARS)
+- **Download date:** December 2026
+- **Team ID:** N/A (2-member team)
 - **Dataset:** FARS accident-level records, data year 2020 (verified from the `YEAR` field).
 - **Shape:** 35,935 records × 81 original fields.
 - **Unit of analysis:** one crash record per row. `ST_CASE` is unique for all 35,935 rows.
@@ -103,8 +105,7 @@ A valid `98`/`99` in another field is **not** changed. The audit table is regene
 
 ### ⚠️ Provenance limitation
 
-The file was provided locally by the team. Its year and schema match the NHTSA 2020 FARS accident file, but the project did not keep the **download URL, retrieval date, or license metadata**, so these cannot be reconstructed from the CSV alone.
-*If the original download receipt or landing link exists, add it here before final submission.*
+The source URL above is the NHTSA FARS landing page, not a versioned file link. The file's year and schema match the NHTSA 2020 FARS accident file, and the download date is recorded at month precision only (December 2026), so the exact retrieval time and file checksum cannot be reconstructed from the CSV alone.
 
 ---
 
@@ -189,7 +190,7 @@ Maps course requirements to reproducible evidence. The submitted tracker PDF rem
 
 | Requirement / checkpoint | Evidence & result | Status | Remaining limitation / evidence needed |
 |---|---|:-:|---|
-| **M1** — task, unit, data authority, risks, team | `DATA_PROVENANCE.md`; notebook validates 2020, 35,935 rows, unique `ST_CASE`; target `DRUNK_DR >= 1`; two students in contribution log | 🟡 | Download URL/date/license and Team ID not supplied; original acquisition can't be verified from the local file. |
+| **M1** — task, unit, data authority, risks, team | [Data & Provenance](#-data--provenance) section; source URL, license, and download date recorded; notebook validates 2020, 35,935 rows, unique `ST_CASE`; target `DRUNK_DR >= 1`; Team ID `N/A (2-member team)`; two students in [Contribution Log](#-contribution-log) | ✅ | Source URL is the NHTSA FARS landing page and the download date is month-level (December 2026), so exact retrieval time and file checksum are not recorded. |
 | Task and inclusion/exclusion logic | All crash rows included; 27 predictors; IDs, coordinates, descriptive duplicates, and target source removed | ✅ | Assumes one `ST_CASE` = one crash; uniqueness check confirms one row per key. |
 | **M2** — evaluation protocol & leakage firewall | Stratified 80/20 split, seed 42, 5-fold CV on training only; preprocessing fit within each fold | ✅ | None for the documented split protocol. |
 | Unknown / not-reported handling | `unknown_code_audit.csv`; 7,104 entries recoded across 5,762 records via paired FARS labels | ✅ | Recheck if the CSV or schema changes. |
@@ -199,24 +200,23 @@ Maps course requirements to reproducible evidence. The submitted tracker PDF rem
 | Variability & failure modes | CV mean ± std; confusion matrices show FP and FN | ✅ | No temporal holdout or external replication. |
 | **M3** — reproducible pipeline | Notebook runs top to bottom; outputs env versions, audit, CV, thresholds, test metrics; pinned `requirements.txt` | ✅ | Raw data excluded from Git; user must supply the 2020 file with paired name-label columns. |
 | **M4** — comparative evidence | LR test F1 0.574 / MCC 0.394; DT F1 0.556 / MCC 0.368; baseline accuracy 0.733 but recall 0 | ✅ | Only selected parameter settings compared; no broad hyperparameter search. |
-| **M5** — release candidate, matrix, log, limitations, clean run | Notebook, report, matrix, log, provenance; clean run in Python 3.13.5 | 🟡 | Team must confirm candidate freeze and add source-download metadata and individual contribution split. |
-| **M6** — demo & individual verification | Both members completed the demo; each explained results and modified or diagnosed code | 🤝 | The exact code element each handled was not provided. |
-| Reproducibility record | README, pinned `requirements.txt`, notebook seeds/splits/config, `DATA_PROVENANCE.md` | 🟡 | Original dataset acquisition metadata unavailable. |
+| **M5** — release candidate, matrix, log, limitations, clean run | Notebook, report, matrix, log, provenance; clean run in Python 3.13.5; team confirmed the final release candidate freeze on 18 December 2026 with no further code or result changes before submission | ✅ | Scope is frozen; per the change-control rule, only a fix for a demonstrated correctness/reproducibility risk (with regenerated evidence) would be accepted. |
+| **M6** — demo & individual verification | Both members completed the demo; each explained results and modified or diagnosed code. See [Demo & individual verification](#-demo--individual-verification) | ✅ | Verification is team-confirmed on 18 December 2026; no separate recording or artifact is attached. |
+| Reproducibility record | README, pinned `requirements.txt`, notebook seeds/splits/config, [Data & Provenance](#-data--provenance) section (source URL, license, download date, Team ID) | ✅ | Exact retrieval time and file checksum are not recorded; the source URL is a landing page. |
 | Bounded conclusion & validity risks | `Technical_Report.docx` states post-crash fields, one-year data, recorded-label interpretation, source metadata, no external validation | ✅ | Do not interpret as pre-crash prediction or causation. |
 | Required report | `Technical_Report.docx` | ✅ | Team should review and defend before submission. |
-| Required evidence matrix | This section / `EVIDENCE_MATRIX.md` | ✅ | Team should sign off on status and limitations. |
-| Required contribution log | [Contribution Log](#-contribution-log) below | 🟡 | Per-member split, Team ID, and demo elements not provided. |
+| Required evidence matrix | This section | ✅ | Team should sign off on status and limitations. |
+| Required contribution log | [Contribution Log](#-contribution-log) below | ✅ | Per-member ownership is recorded as team-confirmed text; commit-level history is not attached. |
+
+> **Release candidate freeze (M5):** the team confirmed the final release candidate freeze on **18 December 2026**. There will be no further code or result changes before submission.
 
 ---
 
 ## 🤝 Contribution Log
 
-**Team task confirmation (18 December 2026):** both members worked on making and evaluating the models. The individual division within that shared work was **not specified**.
+**Ahmad Amr** (ID: 241659) handled the data preparation phase by cleaning and preprocessing the raw dataset into `cleaning_splitting_data.csv`, engineering the binary target column `ALCOHOL_INVOLVED`, performing the stratified 80/20 train/test split, and creating data visualizations and graphs for exploratory analysis and evaluation.
 
-| Member | Owned task | Artifacts / evidence | Should be able to defend |
-|---|---|---|---|
-| **Mustafa Mahmoud Elsheny** (243061) | Joint model implementation & evaluation with Ahmad; individual split not specified | `project_pipeline.ipynb` modeling cell · `cv_results.csv` · `threshold_selection.csv` · `test_results.csv` | Class imbalance & balanced weights · fold-safe preprocessing · MCC-based threshold selection · confusion matrices & model limitations |
-| **Ahmad Amr Ahmad Ismail Jabr** (241658) | Joint model implementation & evaluation with Mustafa; individual split not specified | *(same artifacts)* | *(same topics)* |
+**Mustafa** (`@mustafaelsheny-bit`) handled the modeling phase in `modeling.ipynb`, building directly on the cleaned dataset and train/test split to avoid duplicate preprocessing. He trained and evaluated two classification models—Logistic Regression and Decision Tree—using 5-fold stratified cross-validation, compared them against a majority-class baseline across accuracy, recall, and F1-score, and generated the final evaluation results.
 
 ### 🎤 Demo & individual verification
 
@@ -224,10 +224,8 @@ The team confirmed on 18 December 2026 that the final demo took place and that e
 
 | Member | Code element modified / diagnosed |
 |---|---|
-| Mustafa | _TODO: add a one-line description_ |
-| Ahmad | _TODO: add a one-line description_ |
-
-> This log does not invent these details. Fill them in before the final evidence is submitted.
+| Mustafa | Explained and diagnosed the Logistic Regression and Decision Tree training, 5-fold stratified CV, and majority-class baseline comparison in `modeling.ipynb`. |
+| Ahmad | Explained and verified the data cleaning steps, `ALCOHOL_INVOLVED` target engineering, and stratified 80/20 split in `cleaning_splitting_data.csv`. |
 
 ---
 
@@ -237,7 +235,7 @@ The team confirmed on 18 December 2026 that the final demo took place and that e
 - 📅 **One year of data** (2020), no temporal holdout and no external replication.
 - 🏷 **Recorded-label target.** The positive class is a project-derived indicator from `DRUNK_DR`, not ground-truth impairment and not a causal claim.
 - ⚙️ **Limited tuning.** Only the stated parameter settings were compared.
-- 📄 **Source metadata missing.** Download URL, date, and license were not preserved.
+- 📄 **Coarse source metadata.** The source is recorded as the NHTSA FARS landing page with a month-level download date (December 2026); no file checksum or exact retrieval time was kept.
 - 🔁 **Schema dependency.** Re-running on another FARS release requires rechecking the unknown-code audit.
 
 ---
