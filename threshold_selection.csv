@@ -1,0 +1,3 @@
+Model,Threshold selected from training OOF,Training OOF MCC at selected threshold,Training OOF F1 at selected threshold
+Logistic Regression,0.5349999999999999,0.4026826631435591,0.5799561883899234
+Decision Tree,0.585,0.367251338244719,0.5567077474347142
