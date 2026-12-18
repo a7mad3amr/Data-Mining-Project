@@ -1,17 +1,25 @@
-# Predicting Alcohol Involvement in Fatal Crashes
+<div align="center">
 
-![Course](https://img.shields.io/badge/Course-CSE383%20Data%20Mining-0A66C2?style=flat-square)
-![Semester](https://img.shields.io/badge/Term-Fall%202026%20%7C%20Section%20S91-2EA44F?style=flat-square)
-![Track](https://img.shields.io/badge/Track-S%20(Supervised%20Classification)-6F42C1?style=flat-square)
-[![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+<!-- Header Banner -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=210§ion=header&text=Predicting%20Alcohol%20Involvement&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=MSA%20University%20%E2%80%A2%20CSE383%20Data%20Mining%20%E2%80%A2%20Fall%202026&descAlignY=60&descSize=18" />
 
-> **Faculty of Engineering, Modern Sciences and Arts University (MSA)**  
-> Binary supervised classification comparing a **Majority-class baseline**, **Logistic Regression**, and **Decision Tree** under a fair, leakage-free evaluation protocol.
+<br/>
 
-### Team Members
-- **Ahmad Amr Ahmad Ismail Jabr** (`@a7mad3amr`)
-- **Mustafa Mahmoud Elsheny** — Student ID: `243061` (`@mustafaelsheny-bit`)
+<!-- Badges Row 1 -->
+![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?style=flat-square&logo=python&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+[![Pandas](https://img.shields.io/badge/PANDAS-2.2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Jupyter](https://img.shields.io/badge/JUPYTER-NOTEBOOK-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+
+<!-- Badges Row 2 -->
+![Models](https://img.shields.io/badge/MODELS-BASELINE%20%7C%20LOGISTIC%20REG%20%7C%20DECISION%20TREE-6F42C1?style=for-the-badge)
+![Validation](https://img.shields.io/badge/VALIDATION-5--FOLD%20STRATIFIED%20CV-2EA44F?style=for-the-badge)
+
+</div>
+
+> *"Fair, leakage-free evaluation on imbalanced fatal-crash data — comparing Logistic Regression, Decision Tree, and a majority-class baseline."*
+
+**Team Members:** Ahmad Amr Ahmad Ismail Jabr (`@a7mad3amr`) • Mustafa Mahmoud Elsheny — ID: `243061` (`@mustafaelsheny-bit`)
 
 ---
 
