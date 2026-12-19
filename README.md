@@ -281,12 +281,11 @@ Any replacement `accident.csv` **must** be the 2020 file with paired FARS name-l
 - NHTSA — [Crash API documentation](https://crashviewer.nhtsa.dot.gov/crashviewer/CrashAPI/)
 - NHTSA — [2020 FARS/CRSS Coding and Validation Manual (DOT HS 813 251)](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813251)
 
-All three accessed 18 December 2026.
 
 ---
 
 <div align="center">
 
-**Made with ☕ and scikit-learn at MSA University** · CSE383 Data Mining · Fall 2026
+ CSE383 Data Mining · Fall 2026
 
 </div>
